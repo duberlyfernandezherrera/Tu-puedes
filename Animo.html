@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta para ti 💌</title>
+  <style>
+    :root{
+      --bg1:#fff0f3;
+      --bg2:#ffe6ea;
+      --accent:#ff6f91;
+      --paper:#fffdf8;
+      --envelope:#ffdfe6;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at 20% 30%, var(--bg1), var(--bg2));
+      padding:20px;
+    }
+    .scene{width:400px;max-width:95vw;text-align:center}
+    h1{color:var(--accent);margin-bottom:10px}
+    .lockbox{display:flex;gap:8px;justify-content:center;margin-bottom:15px}
+    input{padding:10px;border-radius:10px;border:1px solid #ccc;text-align:center}
+    button{padding:10px 15px;border:none;border-radius:10px;background:linear-gradient(135deg,#ff6f91,#ff9671);color:#fff;cursor:pointer}
+    .msg{height:20px;margin:5px;font-size:0.9rem;color:#d33}
+    .envelope-wrap{width:340px;height:200px;margin:20px auto;position:relative;perspective:1000px;display:none;}
+    .envelope{width:100%;height:100%;position:absolute;transition:transform 1s}
+    .env-bottom{position:absolute;width:100%;height:70%;bottom:0;left:0;background:var(--envelope);border-radius:10px}
+    .env-flap{position:absolute;width:100%;height:64%;left:0;top:0;transform-origin:top;transition:transform 1s;background:#ffe0ea;border-radius:10px 10px 0 0}
+    .letter{
+      position:absolute;
+      width:95%;
+      left:2.5%;
+      bottom:10px;
+      background:var(--paper);
+      border-radius:8px;
+      padding:20px;
+      box-shadow:0 4px 20px rgba(0,0,0,.15);
+      opacity:0;
+      transition:all 1.5s ease-in-out;
+      overflow-y:auto;
+      max-height:70vh;
+      transform:scale(0.9);
+    }
+    .letter.show{
+      opacity:1;
+      bottom:50%;              /* centrada en la pantalla */
+      transform:translateY(50%) scale(1); /* se eleva con efecto */
+    }
+    .letter h2{color:var(--accent)}
+    .letter p{font-size:0.95rem;color:#444;line-height:1.5;text-align:left}
+    .flower{width:70px;margin:10px auto 0;opacity:0;transition:1s}
+    .flower.show{opacity:1;transform:scale(1.1)}
+    .open .env-flap{transform:rotateX(180deg)}
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <h1>💌 Carta Secreta</h1>
+    <p>Introduce la clave para abrir el sobre:</p>
+    <div class="lockbox">
+      <input type="password" id="clave" maxlength="4" placeholder="">
+      <button id="abrir">Abrir</button>
+    </div>
+    <div class="msg" id="msg"></div>
+
+    <!-- El sobre está oculto al inicio -->
+    <div class="envelope-wrap" id="sobre">
+      <div class="envelope" id="envelope">
+        <div class="env-flap"></div>
+        <div class="letter" id="letter">
+          <h2>Para ti, mi amiga querida del alma 🌸</h2>
+          <p>Hola bonita,</p>
+          <p>
+            Quiero que sepas lo mucho que valoro tu amistad. Eres de las personas más especiales que tengo en mi vida, alguien en quien confío plenamente, alguien con quien puedo reír, llorar, compartir secretos y sueños. Cada momento contigo, aunque sea simple, se siente lleno de luz, de alegría y de cariño.
+          </p>
+          <p>
+            Sé que a veces los días se hacen pesados, que las tristezas aparecen y que puede parecer que el mundo pesa demasiado. Pero en esos momentos, deseo que recuerdes algo que es verdad: <strong>eres increíblemente fuerte</strong>, y tu amistad ha sido uno de los regalos más bonitos que la vida me ha dado.
+          </p>
+          <p>
+            Siempre podrás contar conmigo — para lo que necesites, para acompañarte, para escucharte, para animarte, para recordarte lo valiosa que eres. No importa la distancia, no importa el momento: mi apoyo está contigo, hoy, mañana, siempre.
+          </p>
+          <p>
+            Gracias por ser tú: auténtica, generosa, amable, divertida. Gracias por esos detalles que sólo tú tienes, por tu sonrisa, por tu forma de ver el mundo y por compartir un pedacito de ti conmigo. Eres luz, eres risa, eres consuelo.
+          </p>
+          <p>
+            Te abraza con el alma, y deseo que cada día encuentres razones para sonreír, para creer y para sentirte amada.
+          </p>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sunflower_sky_backdrop.jpg/320px-Sunflower_sky_backdrop.jpg" class="flower" id="flower" alt="Flor amarilla">
+          <p style="text-align:right;margin-top:15px"><strong>Con todo mi cariño,<br>Tu amigo que te aprecia mucho 💖</strong></p>
+        </div>
+        <div class="env-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("abrir");
+    const input = document.getElementById("clave");
+    const msg = document.getElementById("msg");
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const flower = document.getElementById("flower");
+    const sobre = document.getElementById("sobre");
+
+    btn.addEventListener("click", ()=>{
+      if(input.value === "1717"){
+        msg.textContent="";
+        sobre.style.display = "block"; // muestra el sobre
+        envelope.classList.add("open");
+        setTimeout(()=> letter.classList.add("show"),600);
+        setTimeout(()=> flower.classList.add("show"),2000);
+      } else {
+        msg.textContent="❌ Clave incorrecta";
+        input.value="";
+      }
+    });
+
+    input.addEventListener("keydown", e=>{
+      if(e.key === "Enter") btn.click();
+    });
+  </script>
+</body>
+</html>
